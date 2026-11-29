@@ -2,7 +2,7 @@ id = "abaqus"
 name = "Abaqus"
 version = "0.1.0"
 schema_version = 1
-authors = ["QutritLogic"]
+authors = ["Daniel Sandberg <qutritlogic@proton.me>"]
 description = "Abaqus input files (.inp, .inc, .incl): syntax highlighting, outline, text objects and snippets."
 
 snippets = ["./snippets/abaqus.json"]

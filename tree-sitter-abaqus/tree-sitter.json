@@ -13,6 +13,6 @@
     "version": "0.1.0",
     "license": "MIT",
     "description": "Abaqus input file grammar for tree-sitter",
-    "authors": [{ "name": "QutritLogic" }]
+    "authors": [{ "name": "Daniel Sandberg", "email": "qutritlogic@proton.me" }]
   }
 }
