@@ -13,5 +13,5 @@ snippets = ["./snippets/abaqus.json"]
 # install.sh points this at your clone instead; don't commit that change.
 [grammars.abaqus]
 repository = "https://github.com/QutritLogic/zed-abaqus"
-rev = "5539cc283fc5a665c76f6c1c5597b619398735a9"
+rev = "4a9f3ad124291c6e4ff9e10f6d115e022e54d28a"
 path = "tree-sitter-abaqus"
