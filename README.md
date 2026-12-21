@@ -47,7 +47,8 @@ Open an `.inp` file. The language indicator in the status bar should say **Abaqu
 **If it doesn't work:**
 
 - Run `zed: open log` and look for errors about the Abaqus extension or grammar.
-- If the log complains about Rust, install it from [rustup.rs](https://rustup.rs) and try again.
+- The first install downloads a compiler toolchain (wasi-sdk, about 70 MB from `github.com`) and fetches the grammar from GitHub, with no progress shown, so it can take a minute. On a company network, a proxy, firewall or endpoint-security tool can block the download, the grammar fetch, or running the downloaded `clang.exe` from `%LOCALAPPDATA%\Zed\extensions\build\`. The last `extension_builder` line in the log shows which step stopped.
+- You don't need Rust for this extension; it contains no Rust code.
 - If the file opens as plain text, check that it really ends in `.inp`, `.inc` or `.incl`; Zed picks the language by file extension. Also see *File-type conflicts* under [Known limits](#known-limits).
 
 ### Updating
@@ -65,9 +66,9 @@ Press **Uninstall** on the Abaqus entry in Zed's Extensions page, then delete th
 | Colours / captures | Edit `languages/abaqus/highlights.scm`, then **Rebuild** the extension on Zed's Extensions page. |
 | Outline / text objects | Edit `outline.scm` / `textobjects.scm`, then Rebuild. |
 | Snippets | Edit `make_snippets.py`, run `python3 make_snippets.py`, then Rebuild. |
-| Grammar | Edit `tree-sitter-abaqus/grammar.js`, then run `tree-sitter generate` and `tree-sitter test` (needs `npm i -g tree-sitter-cli`). Run `bash install.sh` (Linux / macOS) and Rebuild. |
+| Grammar | Edit `tree-sitter-abaqus/grammar.js`, then run `tree-sitter generate` and `tree-sitter test` (needs `npm i -g tree-sitter-cli`). Run `bash install.sh` (Linux / macOS) or `powershell -ExecutionPolicy Bypass -File .\install.ps1` (Windows), then Rebuild. |
 
-Zed builds the grammar from the git commit named in `extension.toml`, not from your working folder. By default that is a commit on GitHub. While you work on the grammar, `install.sh` commits `tree-sitter-abaqus/` locally and points `extension.toml` at your clone and that commit. Don't commit that `extension.toml` change; run `git checkout extension.toml` to go back to the GitHub version. When your grammar changes are pushed, set `rev` to the pushed commit.
+Zed builds the grammar from the git commit named in `extension.toml`, not from your working folder. By default that is a commit on GitHub. While you work on the grammar, `install.sh` (`install.ps1` on Windows) commits `tree-sitter-abaqus/` locally and points `extension.toml` at your clone and that commit. Don't commit that `extension.toml` change; run `git checkout extension.toml` to go back to the GitHub version. When your grammar changes are pushed, set `rev` to the pushed commit.
 
 `tree-sitter-abaqus/queries/` holds a copy of the queries for Tree-sitter's own tools (`tree-sitter highlight`, Neovim, Helix). Keep it in sync if you use those.
 
@@ -109,7 +110,7 @@ Override any of them in your Zed `settings.json`:
 | --- | --- |
 | `extension.toml`, `languages/`, `snippets/` | The Zed extension |
 | `tree-sitter-abaqus/` | The grammar: `grammar.js`, the generated parser in `src/`, tests in `test/corpus/` |
-| `install.sh` | Points the extension at your local clone while you work on the grammar |
+| `install.sh`, `install.ps1` | Points the extension at your local clone while you work on the grammar |
 | `make_snippets.py` | Generates `snippets/abaqus.json` |
 
 ## Publishing to the Zed registry (planned)

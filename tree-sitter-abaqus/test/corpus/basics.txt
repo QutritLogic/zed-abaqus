@@ -89,3 +89,59 @@ Nested sections, case-insensitive, no final newline
         parameter: (parameter name: (parameter_name) value: (value))))
     (keyword_block header: (keyword_line name: (keyword_name)))
     end: (keyword_line name: (keyword_name))))
+
+==================
+Unclosed part keeps its structure
+==================
+
+*Part, name=P
+*Node
+1, 0., 0., 0.
+
+---
+
+(source_file
+  (part
+    start: (keyword_block
+      header: (keyword_line
+        name: (keyword_name)
+        parameter: (parameter name: (parameter_name) value: (value))))
+    (keyword_block
+      header: (keyword_line name: (keyword_name))
+      (data_line (number) (number) (number) (number)))))
+
+==================
+Unclosed step followed by data
+==================
+
+*Step, name=S
+*Static
+1., 1.
+
+---
+
+(source_file
+  (step
+    start: (keyword_block
+      header: (keyword_line
+        name: (keyword_name)
+        parameter: (parameter name: (parameter_name) value: (value))))
+    (keyword_block
+      header: (keyword_line name: (keyword_name))
+      (data_line (number) (number)))))
+
+==================
+Free text in heading and data lines
+==================
+
+*Heading
+"unterminated quote
+<<< model >>>
+
+---
+
+(source_file
+  (keyword_block
+    header: (keyword_line name: (keyword_name))
+    (data_line (identifier))
+    (data_line (identifier))))

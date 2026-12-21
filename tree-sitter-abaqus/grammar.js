@@ -78,7 +78,9 @@ module.exports = grammar({
     number: (_) => token(prec(2, NUMBER)),
     string: (_) => token(prec(2, /"[^"\r\n]*"/)),
     parameter_ref: (_) => token(prec(2, /<[A-Za-z_][A-Za-z0-9_]*>/)),
-    identifier: (_) => /[^,\s*<"]([^,\r\n]*[^,\s])?/,
+    // Anything else on a data line (heading text, a stray quote or '<').
+    // Strings and <references> win when they match the same text.
+    identifier: (_) => /[^,\s*]([^,\r\n]*[^,\s])?/,
 
     // ---------------------------------------------------------------- blocks
 
@@ -102,11 +104,13 @@ module.exports = grammar({
 
 function section($, word, body) {
   const w = word.toLowerCase();
-  return seq(
+  return prec.right(seq(
     field('start', alias($[`_${w}_start`], $.keyword_block)),
     repeat(choice(...body)),
-    field('end', alias($[`_${w}_end`], $.keyword_line)),
-  );
+    // The end is optional so that a block that is still being typed, or an
+    // include file holding only the opening half, keeps its structure.
+    optional(field('end', alias($[`_${w}_end`], $.keyword_line))),
+  ));
 }
 
 /** Header/footer rules for one paired section, e.g. *Part ... *End Part. */
