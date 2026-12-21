@@ -22,9 +22,13 @@ if ! git rev-parse -q --verify HEAD >/dev/null || ! git diff --cached --quiet --
 fi
 rev="$(git rev-parse HEAD)"
 
+# Only touch the [grammars.abaqus] section: the top-level `repository` field
+# (the extension's own URL, used by Zed's registry) must stay as it is.
 sed -i.bak \
+  -e "/^\[grammars\.abaqus\]/,\$ {" \
   -e "s|^repository = .*|repository = \"file://$root\"|" \
   -e "s|^rev = .*|rev = \"$rev\"|" \
+  -e "}" \
   extension.toml
 rm -f extension.toml.bak
 
