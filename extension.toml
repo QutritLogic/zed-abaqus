@@ -3,6 +3,7 @@ name = "Abaqus"
 version = "0.1.0"
 schema_version = 1
 authors = ["Daniel Sandberg <qutritlogic@proton.me>"]
+repository = "https://github.com/QutritLogic/zed-abaqus"
 description = "Abaqus input files (.inp, .inc, .incl): syntax highlighting, outline, text objects and snippets."
 
 snippets = ["./snippets/abaqus.json"]
